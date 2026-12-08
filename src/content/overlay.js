@@ -12,6 +12,8 @@
  *   status() -> state         {active: false} or the current state
  *   openPagePanel()           open the "tests on this page" panel
  *   setUntested(bool) -> state  mark interactive elements no test touched
+ *   setView(view) -> state    'all' | 'covered' | 'untested': which badges to show
+ *   onChange = fn(state)      optional callback after every change (used by the built-in demo)
  */
 (() => {
     'use strict';
@@ -60,6 +62,7 @@
         [hidden] { display: none !important; }
 
         .layer { position: fixed; top: 0; left: 0; width: 0; height: 0; }
+        .layer.only-untested > :not(.untested) { display: none; }
 
         .outline {
             position: absolute; top: 0; left: 0; z-index: 0;
@@ -225,6 +228,7 @@
     let untested = []; // their marks (only while showUntested)
     let interactiveTotal = 0;
     let showUntested = false;
+    let onlyUntested = false; // hide the covered badges, keep the untested ones
     let activePath = null;
     let hovered = null;
     let selected = null;
@@ -365,10 +369,19 @@
         untestedEls = [];
         untested = [];
         interactiveTotal = 0;
-        showUntested = false;
+        showUntested = onlyUntested = false;
         hovered = selected = focusKey = refreshPanel = null;
         pageSignature = '';
         notifyExtension(0);
+        notifyChange();
+    }
+
+    function notifyChange() {
+        try {
+            window.__uiCoverage?.onChange?.(state());
+        } catch {
+            // a broken callback must not break the overlay
+        }
     }
 
     // ---------------------------------------------------------------- scanning
@@ -508,6 +521,8 @@
 
     function setUntested(value) {
         showUntested = Boolean(value);
+        if (!showUntested) onlyUntested = false; // otherwise nothing would be left on the page
+        layer.classList.toggle('only-untested', onlyUntested);
         if (selected?.isUntested) closePanel();
         syncUntestedMarks();
         renderToolbar();
@@ -696,6 +711,7 @@
         toggle.hidden = untestedEls.length === 0 && !showUntested;
         toggle.classList.toggle('on', showUntested);
         toggle.setAttribute('aria-pressed', String(showUntested));
+        notifyChange();
     }
 
     // ---------------------------------------------------------------- side panel
@@ -893,6 +909,7 @@
             interactive: interactiveTotal,
             untested: untestedEls.length,
             showUntested,
+            view: onlyUntested ? 'untested' : showUntested ? 'all' : 'covered',
         };
     }
 
@@ -912,6 +929,13 @@
         status: state,
         setUntested(value) {
             if (payload) setUntested(value);
+            return state();
+        },
+        setView(view) {
+            if (!payload) return state();
+            onlyUntested = view === 'untested';
+            if (onlyUntested && selected && !selected.isUntested) closePanel();
+            setUntested(view !== 'covered');
             return state();
         },
         openPagePanel() {

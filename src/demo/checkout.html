@@ -39,17 +39,18 @@
         summary { cursor: pointer; color: #4f46e5; }
         footer { padding: 24px 0; color: #6b7280; font-size: 14px; }
         footer .wrap { display: flex; gap: 20px; }
-        .demo-banner { background: #ecfdf5; border-bottom: 1px solid #a7f3d0; color: #065f46; font-size: 14px; }
-        .demo-banner .wrap { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-top: 8px; padding-bottom: 8px; }
-        .demo-banner p { margin: 0; flex: 1; }
-        .demo-banner a { color: #047857; font-weight: 600; }
-        .demo-banner button { padding: 6px 12px; border-color: #16a34a; background: #16a34a; font-size: 13px; }
     </style>
+    <link rel="stylesheet" href="demo.css">
 </head>
-<body data-demo-untested>
+<body>
 <div class="demo-banner" data-ui-coverage-ignore>
     <div class="wrap">
         <p><strong>UI Tests Coverage demo.</strong> Only a few controls here are covered by tests, so the red <code>0</code> badges mark what no test touched. Click one for a suggested locator. <a href="index.html">Back to the landing page</a>.</p>
+        <div class="demo-filter" id="demoFilter" role="group" aria-label="Show badges" hidden>
+            <button type="button" data-view="all" aria-pressed="true">All</button>
+            <button type="button" data-view="covered" aria-pressed="false">Covered</button>
+            <button type="button" data-view="untested" aria-pressed="false">Untested</button>
+        </div>
         <button id="demoShow" type="button" hidden>Show coverage</button>
     </div>
 </div>

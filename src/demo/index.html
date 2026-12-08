@@ -28,22 +28,37 @@
         .course { padding: 20px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; }
         .course h3 { margin: 0 0 8px; }
         .course p { margin: 0 0 16px; color: #6b7280; font-size: 14px; }
+        #pricing { padding: 48px 0; }
+        #pricing h2 { margin: 0 0 6px; }
+        #pricing .lead { margin: 0 0 20px; color: #6b7280; }
+        .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .plan { padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px; }
+        .plan.featured { border-color: #4f46e5; box-shadow: 0 0 0 1px #4f46e5; }
+        .plan h3 { margin: 0 0 4px; }
+        .plan .price { font-size: 32px; font-weight: 800; margin: 0 0 12px; }
+        .plan .price small { font-size: 14px; font-weight: 400; color: #6b7280; }
+        .plan ul { margin: 0 0 20px; padding-left: 18px; color: #4b5563; font-size: 14px; }
+        .plan button { width: 100%; }
+        .billing { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 20px; border-radius: 10px; background: #f3f4f6; }
+        .billing button { padding: 6px 14px; border: 0; background: transparent; color: #4b5563; }
+        .billing button[aria-pressed="true"] { background: #fff; color: #111827; box-shadow: 0 1px 2px rgb(0 0 0 / 0.1); }
         .newsletter { padding: 48px 0; }
         .newsletter form { display: flex; gap: 12px; max-width: 480px; }
         .newsletter input { flex: 1; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
         footer { padding: 24px 0; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 14px; }
         footer .wrap { display: flex; gap: 20px; }
-        .demo-banner { background: #ecfdf5; border-bottom: 1px solid #a7f3d0; color: #065f46; font-size: 14px; }
-        .demo-banner .wrap { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-top: 8px; padding-bottom: 8px; }
-        .demo-banner p { margin: 0; flex: 1; }
-        .demo-banner a { color: #047857; font-weight: 600; }
-        .demo-banner button { padding: 6px 12px; border-color: #16a34a; background: #16a34a; font-size: 13px; }
     </style>
+    <link rel="stylesheet" href="demo.css">
 </head>
 <body>
 <div class="demo-banner" data-ui-coverage-ignore>
     <div class="wrap">
-        <p><strong>UI Tests Coverage demo.</strong> Green badges show how many tests used each element. Hover or click one, or open <em>Details</em> in the bottom bar. Then try the <a href="checkout.html">checkout page</a>: most of it is not tested.</p>
+        <p><strong>UI Tests Coverage demo.</strong> <span class="demo-dot covered"></span>Green badges: how many tests used the element. <span class="demo-dot untested"></span>Red <code>0</code>: no test touched it, like the whole <a href="#pricing">pricing block</a>. Click any badge. Then try the <a href="checkout.html">checkout page</a>.</p>
+        <div class="demo-filter" id="demoFilter" role="group" aria-label="Show badges" hidden>
+            <button type="button" data-view="all" aria-pressed="true">All</button>
+            <button type="button" data-view="covered" aria-pressed="false">Covered</button>
+            <button type="button" data-view="untested" aria-pressed="false">Untested</button>
+        </div>
         <button id="demoShow" type="button" hidden>Show coverage</button>
     </div>
 </div>
@@ -94,6 +109,37 @@
                     <h3>CI/CD</h3>
                     <p>Run your tests on every commit and read the results.</p>
                     <button>Enroll</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="wrap">
+            <h2>Pricing</h2>
+            <p class="lead">No test opens this block yet, so every control in it is untested.</p>
+            <div class="billing" role="group" aria-label="Billing period">
+                <button type="button" aria-pressed="true">Monthly</button>
+                <button type="button" aria-pressed="false">Yearly −20%</button>
+            </div>
+            <div class="plans">
+                <article class="plan">
+                    <h3>Starter</h3>
+                    <p class="price">$0 <small>/ month</small></p>
+                    <ul><li>One free course</li><li>Community chat</li></ul>
+                    <button class="secondary" data-test="plan-starter">Start for free</button>
+                </article>
+                <article class="plan featured">
+                    <h3>Pro</h3>
+                    <p class="price">$29 <small>/ month</small></p>
+                    <ul><li>All courses</li><li>Code reviews from mentors</li></ul>
+                    <button data-test="plan-pro">Choose Pro</button>
+                </article>
+                <article class="plan">
+                    <h3>Team</h3>
+                    <p class="price">$99 <small>/ month</small></p>
+                    <ul><li>Up to 10 seats</li><li>Progress reports</li></ul>
+                    <button class="secondary" data-test="plan-team">Contact sales</button>
                 </article>
             </div>
         </div>

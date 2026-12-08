@@ -8,6 +8,14 @@ import {buildPageModel, findPage} from '../lib/coverage.js';
 for (const form of document.querySelectorAll('form')) {
     form.addEventListener('submit', (event) => event.preventDefault());
 }
+// Two-state button groups (billing period): just move the pressed state.
+for (const group of document.querySelectorAll('.billing')) {
+    group.addEventListener('click', (event) => {
+        const pressed = event.target.closest('button');
+        if (!pressed) return;
+        for (const button of group.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button === pressed));
+    });
+}
 
 if (location.protocol === 'chrome-extension:') {
     await loadScript('../content/overlay.js');
@@ -20,14 +28,29 @@ if (location.protocol === 'chrome-extension:') {
         tests: model.tests,
         locators: model.locators,
     };
-    const show = () => {
-        window.__uiCoverage.show(payload);
-        if (document.body.dataset.demoUntested !== undefined) window.__uiCoverage.setUntested(true);
-    };
+    const filter = document.getElementById('demoFilter');
+    const showButton = document.getElementById('demoShow');
+    let view = 'all';
 
-    const button = document.getElementById('demoShow');
-    button.hidden = false;
-    button.addEventListener('click', show);
+    // Keep the banner in sync with the overlay: its own toggle and ✕ change the state too.
+    window.__uiCoverage.onChange = (state) => {
+        filter.hidden = !state.active;
+        showButton.hidden = state.active;
+        if (state.active) view = state.view;
+        for (const button of filter.querySelectorAll('button')) {
+            button.setAttribute('aria-pressed', String(button.dataset.view === view));
+        }
+    };
+    filter.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-view]');
+        if (button) window.__uiCoverage.setView(button.dataset.view);
+    });
+    const show = () => {
+        const wanted = view; // show() reports its own state first
+        window.__uiCoverage.show(payload);
+        window.__uiCoverage.setView(wanted);
+    };
+    showButton.addEventListener('click', show);
     show();
 }
 

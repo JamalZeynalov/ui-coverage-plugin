@@ -90,12 +90,13 @@ The demo is built into the extension, nothing to set up:
 - It opens by itself right after you install the extension
 - Later, open it with the **Demo** button in the popup
 
-The demo page shows its coverage at once, with a bundled report. Hover or click a badge, or open
-**Details** in the bottom bar. One locator in the demo report intentionally points to an element that
-no longer exists, so you can see how stale locators are reported.
+The demo page shows its coverage at once, with a bundled report: green badges on covered elements,
+red `0` badges on untested ones (the whole **Pricing** block has no tests). Switch between
+**All / Covered / Untested** in the demo banner, hover or click a badge, or open **Details** in the
+bottom bar. One locator in the demo report intentionally points to an element that no longer exists,
+so you can see how stale locators are reported.
 
-Then open the **checkout page** from the demo banner: only a few of its controls are tested,
-so the untested ones are marked with red badges.
+Then open the **checkout page** from the demo banner: only a few of its controls are tested.
 
 Your own report and settings are not touched by the demo.
 

@@ -1,0 +1,20 @@
+/* Banner of the built-in demo pages. It carries data-ui-coverage-ignore, so its controls are not "untested". */
+.demo-banner { background: #ecfdf5; border-bottom: 1px solid #a7f3d0; color: #065f46; font-size: 14px; }
+.demo-banner .wrap { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-top: 8px; padding-bottom: 8px; }
+.demo-banner p { margin: 0; flex: 1; }
+.demo-banner a { color: #047857; font-weight: 600; }
+.demo-banner code { padding: 0 4px; border-radius: 4px; background: #dc2626; color: #fff; font-weight: 700; }
+.demo-dot { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 2px; border-radius: 50%; vertical-align: -1px; }
+.demo-dot.covered { background: #16a34a; }
+.demo-dot.untested { background: #dc2626; }
+
+.demo-banner #demoShow { padding: 6px 12px; border: 1px solid #16a34a; border-radius: 8px; background: #16a34a; color: #fff; font: 600 13px system-ui, sans-serif; cursor: pointer; }
+.demo-filter { display: flex; flex: none; padding: 3px; border: 1px solid #a7f3d0; border-radius: 9px; background: #fff; }
+.demo-filter button {
+    padding: 5px 12px; border: 0; border-radius: 6px; background: transparent; color: #065f46;
+    font: 600 13px system-ui, sans-serif; cursor: pointer;
+}
+.demo-filter button:hover { background: #d1fae5; }
+.demo-filter button[aria-pressed="true"] { background: #16a34a; color: #fff; }
+.demo-filter button[data-view="untested"][aria-pressed="true"] { background: #dc2626; }
+[hidden] { display: none !important; }

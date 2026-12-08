@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UI Tests Coverage — Settings</title>
+    <link rel="stylesheet" href="../ui/base.css">
+    <link rel="stylesheet" href="options.css">
+    <script type="module" src="options.js"></script>
+</head>
+<body>
+<main>
+    <h1>Settings</h1>
+    <form id="settingsForm" class="card">
+        <label for="testLinkTemplate" class="field-label">Test case link</label>
+        <input id="testLinkTemplate" class="input" type="text" spellcheck="false" autocomplete="off"
+               placeholder="https://allure.example.com/testcase/{id}">
+        <p class="small muted">
+            Where test IDs in the report link to. <code>{id}</code> is replaced with the test ID.
+            For Allure TestOps the base URL is enough, e.g. <code>https://allure.example.com</code>.
+        </p>
+        <p id="preview" class="small muted mono"></p>
+        <div class="row">
+            <button class="btn primary" type="submit">Save</button>
+            <span id="saved" class="small saved" role="status" hidden>Saved ✓</span>
+        </div>
+    </form>
+    <p class="small muted">Version <span id="version"></span></p>
+</main>
+</body>
+</html>

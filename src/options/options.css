@@ -1,0 +1,19 @@
+main {
+    display: grid;
+    gap: 14px;
+    max-width: 560px;
+    padding: 20px;
+}
+
+h1 { font-size: 18px; }
+
+.field-label { font-weight: 600; }
+
+code {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: var(--hover);
+    font: 12px var(--mono);
+}
+
+.saved { color: var(--green-strong); font-weight: 600; }

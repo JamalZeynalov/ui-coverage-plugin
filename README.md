@@ -2,75 +2,139 @@
 
 # "UI Tests Coverage" Google Chrome Extension
 
-This extension is created to visualize the coverage of the UI tests on the web page.
+See which elements of a web page your UI tests interacted with, and how many tests used each of them.
 
-## Framework
+![Badges with the number of tests on the demo page](docs/badges.png)
 
-Current version is intended to work with the Allure TestOps platform only.<br>
-The logic of how the content of the `.json` file content can be generated is implemented in the
-[ui-coverage-example](https://github.com/JamalZeynalov/ui-coverage-example) project.<br>
-You can generate your own data with any applicable framework.
-The only requirement - the ".json" file you upload <u>must be in the same format</u> as the example data.
+Every covered element gets a green badge in its top-right corner. The number is how many
+**different tests** interacted with the element:
 
-## How to use
+- **Solid green badge**: a single element (button, link, input, ...)
+- **White badge with a green border**: a block (a container the tests searched inside)
+- **Red `0` badge** (on demand): an interactive element no test touched
 
-<a href="https://www.youtube.com/watch?v=LdpBQjmq4aQ" target="_blank">
-  <img src="https://img.youtube.com/vi/LdpBQjmq4aQ/0.jpg" alt="Watch the video">
-</a>
+The page itself is not modified: links and buttons keep working, and refreshing is not needed to remove the marks.
 
-### Install and configure the extension
+## Install
 
-1. Clone the extension repository from GitHub:<br>
+1. Clone the repository:
     ```shell
     git clone git@github.com:JamalZeynalov/ui-coverage-plugin.git
     ```
-2. Open the Chrome browser and navigate to [chrome://extensions/](chrome://extensions/)
-3. Enable the developer mode
-4. Click on the "Load unpacked" button and select the cloned repository folder
-5. Open the "UI Tests Coverage" extension options ("Details" > "Extension options")
-6. Set the URL of your Allure TestOps instance
-7. Pin the extension to the browser toolbar
+2. Open [chrome://extensions/](chrome://extensions/) and enable **Developer mode**
+3. Click **Load unpacked** and select the cloned folder
+4. Pin **UI Tests Coverage** to the toolbar
+5. Optional: open the extension **Options** and set the **Test case link**
+   (for Allure TestOps the base URL is enough, e.g. `https://allure.example.com`)
 
-### Check your tests coverage
+Upgrading from 1.x: the report you uploaded earlier and the Allure URL are moved over automatically.
 
-1. Open your web-page where you want to measure the coverage
-2. Click on the extension icon
-3. Upload the ".json" file with the test data (e.g. `used_locators.json`)
-   - Click on the "No File Selected" button
-   - Upload `.json` file
-4. Click on the "Check" button
-    - The extension will highlight the elements on the web page according to the test coverage
-    - "All elements highlighted!" message will be displayed once the process is finished
-5. Check your page for the highlighted elements
-   - Blocks of elements will be highlighted with light green color (`#5FC4015D`)
-   - Single elements will be highlighted with dark green color (`#5FC401`)
-6. Refresh the page to remove the highlights (optional)
+## Use it
 
-### Demo
-1. Navigate to the [demo page](https://ultimateqa.com/fake-landing-page)
-2. Click on the extension icon
-3. Upload the [used_locators_example.json](examples%2Fused_locators_example.json) file
-4. Click on the "Check" button
-5. Enjoy!
+1. Open the page you want to check
+2. Click the extension icon (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd>)
+3. Choose the JSON report (once; it stays until you remove or replace it)
+4. Click **Show coverage**
 
-### Additional features
-1. "Reset Selected File" button
-    - Resets the selected file and removes the data from the extension memory
-    - You can upload another file and check the coverage again
-2. "Show All" button opens a sidebar showing:
-   - Count of test cases interacted with elements on this page 
-   - Original (not modified by the extension) page URL used while testing
-   - List of test cases interacted with elements on this page
-   - Test case IDs as links to open them in the Allure TestOps in a new tab (login will be asked)
-   - "X" button to close the sidebar
-3. "Covered Pages" button opens a sidebar showing:
-   - All pages covered by the uploaded `.json` file
-   - Covered pages URLs as links to open them in a new tab
-   - Number of unique tests (Allure IDs) interacted with each page
-   - "X" button to close the sidebar
-4. A click on any highlighted element (not block) opens a sidebar showing:
-   - Count of test cases interacted with this element on this page
-   - Element's full xpath locator
-   - List of test cases interacted with this element
-   - Test cases count and Original URL used while testing
-5. Hovering over any highlighted element (single) shows a tooltip with its Xpath locator
+On the page:
+
+- **Hover a badge**: tooltip with the number of tests and the locator; the element gets an outline
+- **Click a badge**: side panel with the element's locators (with a copy button) and the list of tests,
+  each linked to your test management system
+- **Details** in the bottom-left bar, or **Tests on this page** in the popup: every test of the page,
+  how many elements each one used, and the locators that were **not found** on the page (stale locators)
+- **Click a test's chip** in that panel: only the elements of that test stay highlighted
+- **Untested** in the bottom bar (or **Mark untested** in the popup): red `0` badges on every visible
+  link, button, input and other control that no test interacted with.
+  Click one to get a suggested XPath for the missing test
+- **Esc** closes the panel, **✕** in the bottom bar (or **Hide coverage** in the popup) removes the badges
+
+Badges follow scrolling and resizing, and appear for elements rendered later (modals, lazy lists).
+The toolbar icon shows the number of marked elements.
+
+![Page panel with one test in focus](docs/page-panel.png)
+
+### Untested elements
+
+The popup and the page panel show how many interactive elements of the page are covered,
+e.g. `Interactive: 7/15 covered (47%)`. An element counts as covered when a test used it,
+something inside it (a `<span>` in a link) or something around it.
+Blocks don't count: searching inside a container doesn't test its buttons.
+
+![Red badges on untested elements](docs/untested.png)
+
+The popup also lists all **covered pages** of the report with the number of tests for each; click one to open it.
+
+<img src="docs/popup.png" alt="Popup" width="380">
+
+## Try the demo
+
+The repository contains a demo page and a report for it:
+
+1. Serve the repository root:
+    ```shell
+    python3 -m http.server 8000
+    ```
+2. Open <http://localhost:8000/examples/demo/>
+3. Upload [examples/demo/report.json](examples/demo/report.json) and click **Show coverage**
+
+One locator in the demo report intentionally points to an element that no longer exists,
+so you can see how stale locators are reported.
+
+The same report also covers <http://localhost:8000/examples/demo/checkout.html>: only a few of its
+controls are tested, so click **untested** in the bottom bar to see the red badges.
+
+## Report format
+
+The report is generated by your test framework. An example implementation is in
+[ui-coverage-example](https://github.com/JamalZeynalov/ui-coverage-example).
+
+```json
+{
+  "https://example.com/orders/X": {
+    "//button[@data-test='save']": [
+      {
+        "allure_id": 1234,
+        "test_name": "Save an order",
+        "is_block": false,
+        "outer_xpath": null,
+        "original_page_url": "https://example.com/orders/42"
+      }
+    ]
+  }
+}
+```
+
+- **Page key**: origin + path of the page, every number replaced with `X`, no trailing slash, no query or hash
+- **Locator key**: the XPath the test used
+- **One entry per interaction**: the badge counts unique tests (`allure_id`, or `test_name` when there is no ID)
+- `is_block`: the element is a container the test searched inside
+- `outer_xpath`: absolute XPath to find the element when the locator key is relative to a block
+- `original_page_url`: the real URL the test visited; the **Covered pages** list opens it
+
+If the page is not found by its exact URL, the extension matches it by path. So a report recorded on
+a test environment also works on staging or localhost.
+
+## Limitations
+
+- Elements inside iframes and inside shadow DOM are not checked (XPath can't reach them)
+- After a page reload, click **Show coverage** again
+
+## Project structure
+
+No build step: the folder is the extension.
+
+```
+manifest.json
+src/
+  background.js         toolbar icon counter
+  content/overlay.js    badges, tooltip and side panel (injected only when you click "Show coverage")
+  popup/                popup UI
+  options/              settings page
+  lib/coverage.js       report parsing and URL matching
+  lib/storage.js        chrome.storage, migration from 1.x
+examples/               demo page and sample reports
+```
+
+The extension needs no access to your sites in advance: it uses `activeTab`, so it only runs on the tab
+where you clicked its icon.

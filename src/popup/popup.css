@@ -107,4 +107,11 @@ main {
     text-decoration: underline;
     cursor: pointer;
 }
+.guide p { margin: 0 0 8px; }
+.steps { margin: 0 0 12px; padding-left: 20px; font-size: 12px; line-height: 1.5; }
+.steps li { margin-bottom: 6px; }
+.steps li::marker { font-weight: 700; color: var(--green-strong); }
+.steps code { user-select: all; }
+.guide .btn { text-decoration: none; }
+
 code { padding: 1px 4px; border-radius: 4px; background: var(--hover); font: 11px var(--mono); }

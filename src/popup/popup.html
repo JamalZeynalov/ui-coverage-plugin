@@ -20,8 +20,21 @@
 </header>
 
 <main>
+    <!-- Shown instead of everything else on the built-in demo pages -->
+    <section id="demoGuide" class="card guide" aria-labelledby="guideTitle" hidden>
+        <h2 id="guideTitle" class="card-title">You’re in the demo</h2>
+        <p class="small">This page shows a bundled report. To see the coverage of your own app:</p>
+        <ol class="steps">
+            <li>Install the pytest plugin<br><code>pip install pytest-ui-coverage</code></li>
+            <li>Run your Playwright tests with it<br><code>pytest --ui-coverage</code></li>
+            <li>Open a page of your app and click this extension’s icon</li>
+            <li>Upload <code>ui-coverage.json</code> and click <strong>Show coverage</strong></li>
+        </ol>
+        <a class="btn small" href="https://pypi.org/project/pytest-ui-coverage/" target="_blank" rel="noopener">pytest-ui-coverage on PyPI ↗</a>
+    </section>
+
     <!-- Report file -->
-    <section class="card" aria-labelledby="reportTitle">
+    <section id="reportCard" class="card" aria-labelledby="reportTitle">
         <h2 id="reportTitle" class="card-title">Report</h2>
 
         <label id="dropzone" class="dropzone" for="fileInput" hidden>

@@ -3,6 +3,7 @@ import {clearReport, getSettings, loadReport, migrateLegacyReport, saveReport} f
 
 const OVERLAY_FILE = 'src/content/overlay.js';
 const DEMO_URL = chrome.runtime.getURL('src/demo/index.html');
+const DEMO_PREFIX = chrome.runtime.getURL('src/demo/');
 
 const $ = (id) => document.getElementById(id);
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
@@ -181,6 +182,15 @@ async function onPageTests() {
 // ------------------------------------------------------------------ rendering
 
 function render() {
+    // On the demo the coverage is already on the page: show how to get it for your own app instead.
+    const onDemo = Boolean(state.tab?.url?.startsWith(DEMO_PREFIX));
+    $('demoGuide').hidden = !onDemo;
+    $('openDemo').hidden = onDemo;
+    $('reportCard').hidden = onDemo;
+    if (onDemo) {
+        $('pageCard').hidden = $('pagesCard').hidden = true;
+        return;
+    }
     renderReport();
     renderPage();
     renderPages();
@@ -223,10 +233,6 @@ function renderPage() {
     result.hidden = true;
     $('untestedRow').hidden = true;
 
-    if (state.tab?.url?.startsWith(chrome.runtime.getURL('src/demo/'))) {
-        setStatus(status, 'ok', 'This is the built-in demo: its coverage is already on the page.');
-        return;
-    }
     if (!canRunOnTab()) {
         setStatus(status, 'off', 'Coverage can’t be shown on this kind of page.');
         return;

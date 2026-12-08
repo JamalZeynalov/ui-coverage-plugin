@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "UI Tests Coverage",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Shows which page elements your UI tests interacted with and how many tests used each of them.",
     "minimum_chrome_version": "110",
     "permissions": [

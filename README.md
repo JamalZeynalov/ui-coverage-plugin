@@ -33,7 +33,7 @@ Upgrading from 1.x: the report you uploaded earlier and the Allure URL are moved
 
 ## Get a report from your tests
 
-If your UI tests use **pytest + Playwright**, the [pytest-ui-coverage](https://github.com/JamalZeynalov/pytest-ui-coverage)
+If your UI tests use **pytest** with **Playwright** or **Selenium**, the [pytest-ui-coverage](https://github.com/JamalZeynalov/pytest-ui-coverage)
 plugin writes the report for you. No changes in tests or Page Objects:
 
 ```shell
@@ -41,8 +41,9 @@ pip install pytest-ui-coverage
 pytest --ui-coverage
 ```
 
-It records every element the tests clicked, filled, read or checked with `expect(...)`, whatever locator
-they used (`get_by_role`, CSS, XPath...), and writes `ui-coverage.json`. Parallel runs with pytest-xdist
+It records every element the tests clicked, filled, read or checked (`expect(...)` in Playwright,
+`WebElement`, `Select` and `ActionChains` in Selenium), whatever locator they used, and writes
+`ui-coverage.json`. For local runs, `--ui-coverage-append` adds to the report instead of replacing it. Parallel runs with pytest-xdist
 are merged into one file; `@allure.id` and `@allure.title` are picked up when present.
 
 Other frameworks can produce the same JSON themselves: see [Report format](#report-format).

@@ -17,12 +17,14 @@ The page itself is not modified: links and buttons keep working, and refreshing 
 
 ## Install
 
-1. Clone the repository:
+1. Download `ui-tests-coverage-extension-<version>.zip` from the
+   [latest release](https://github.com/JamalZeynalov/ui-tests-coverage-extension/releases/latest)
+   and unzip it, or clone the repository:
     ```shell
     git clone git@github.com:JamalZeynalov/ui-tests-coverage-extension.git
     ```
 2. Open [chrome://extensions/](chrome://extensions/) and enable **Developer mode**
-3. Click **Load unpacked** and select the cloned folder
+3. Click **Load unpacked** and select the unzipped (or cloned) folder. The demo opens right away
 4. Pin **UI Tests Coverage** to the toolbar
 5. Optional: open the extension **Options** and set the **Test case link**
    (for Allure TestOps the base URL is enough, e.g. `https://allure.example.com`)

@@ -85,20 +85,19 @@ The popup also lists all **covered pages** of the report with the number of test
 
 ## Try the demo
 
-The repository contains a demo page and a report for it:
+The demo is built into the extension, nothing to set up:
 
-1. Serve the repository root:
-    ```shell
-    python3 -m http.server 8000
-    ```
-2. Open <http://localhost:8000/examples/demo/>
-3. Upload [examples/demo/report.json](examples/demo/report.json) and click **Show coverage**
+- It opens by itself right after you install the extension
+- Later, open it with the **Demo** button in the popup
 
-One locator in the demo report intentionally points to an element that no longer exists,
-so you can see how stale locators are reported.
+The demo page shows its coverage at once, with a bundled report. Hover or click a badge, or open
+**Details** in the bottom bar. One locator in the demo report intentionally points to an element that
+no longer exists, so you can see how stale locators are reported.
 
-The same report also covers <http://localhost:8000/examples/demo/checkout.html>: only a few of its
-controls are tested, so click **untested** in the bottom bar to see the red badges.
+Then open the **checkout page** from the demo banner: only a few of its controls are tested,
+so the untested ones are marked with red badges.
+
+Your own report and settings are not touched by the demo.
 
 ## Report format
 
@@ -151,7 +150,8 @@ src/
   options/              settings page
   lib/coverage.js       report parsing and URL matching
   lib/storage.js        chrome.storage, migration from 1.x
-examples/               demo page and sample reports
+  demo/                 built-in demo pages and their report
+examples/               sample report
 ```
 
 The extension needs no access to your sites in advance: it uses `activeTab`, so it only runs on the tab

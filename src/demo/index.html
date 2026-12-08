@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>TestAcademy — demo page for UI Tests Coverage</title>
+    <title>TestAcademy — UI Tests Coverage demo</title>
     <style>
         * { box-sizing: border-box; }
         body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1f2937; background: #fff; }
@@ -33,9 +33,20 @@
         .newsletter input { flex: 1; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
         footer { padding: 24px 0; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 14px; }
         footer .wrap { display: flex; gap: 20px; }
+        .demo-banner { background: #ecfdf5; border-bottom: 1px solid #a7f3d0; color: #065f46; font-size: 14px; }
+        .demo-banner .wrap { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-top: 8px; padding-bottom: 8px; }
+        .demo-banner p { margin: 0; flex: 1; }
+        .demo-banner a { color: #047857; font-weight: 600; }
+        .demo-banner button { padding: 6px 12px; border-color: #16a34a; background: #16a34a; font-size: 13px; }
     </style>
 </head>
 <body>
+<div class="demo-banner" data-ui-coverage-ignore>
+    <div class="wrap">
+        <p><strong>UI Tests Coverage demo.</strong> Green badges show how many tests used each element. Hover or click one, or open <em>Details</em> in the bottom bar. Then try the <a href="checkout.html">checkout page</a>: most of it is not tested.</p>
+        <button id="demoShow" type="button" hidden>Show coverage</button>
+    </div>
+</div>
 <header>
     <div class="wrap">
         <nav id="main-nav">
@@ -91,7 +102,7 @@
     <section class="newsletter">
         <div class="wrap">
             <h2>Get one testing tip a week</h2>
-            <form onsubmit="event.preventDefault()">
+            <form>
                 <input type="email" name="email" placeholder="you@company.com" aria-label="Email">
                 <button type="submit">Subscribe</button>
             </form>
@@ -106,5 +117,6 @@
         <a href="#terms">Terms</a>
     </div>
 </footer>
+<script type="module" src="demo.js"></script>
 </body>
 </html>

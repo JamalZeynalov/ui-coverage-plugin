@@ -2,6 +2,7 @@ import {buildPageModel, findPage, normalizePageUrl, summarizeReport, testCaseUrl
 import {clearReport, getSettings, loadReport, migrateLegacyReport, saveReport} from '../lib/storage.js';
 
 const OVERLAY_FILE = 'src/content/overlay.js';
+const DEMO_URL = chrome.runtime.getURL('src/demo/index.html');
 
 const $ = (id) => document.getElementById(id);
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
@@ -45,6 +46,9 @@ async function init() {
 
 function bindEvents() {
     $('openOptions').addEventListener('click', () => chrome.runtime.openOptionsPage());
+    for (const id of ['openDemo', 'openDemoHint']) {
+        $(id).addEventListener('click', () => chrome.tabs.create({url: DEMO_URL}));
+    }
     $('fileInput').addEventListener('change', onFileChosen);
     $('removeReport').addEventListener('click', onRemoveReport);
     $('toggleCoverage').addEventListener('click', onToggleCoverage);
@@ -185,6 +189,7 @@ function render() {
 function renderReport() {
     const {report, meta} = state;
     $('dropzone').hidden = Boolean(report);
+    $('demoHint').hidden = Boolean(report);
     $('reportInfo').hidden = !report;
     if (!report) return;
 
@@ -218,6 +223,10 @@ function renderPage() {
     result.hidden = true;
     $('untestedRow').hidden = true;
 
+    if (state.tab?.url?.startsWith(chrome.runtime.getURL('src/demo/'))) {
+        setStatus(status, 'ok', 'This is the built-in demo: its coverage is already on the page.');
+        return;
+    }
     if (!canRunOnTab()) {
         setStatus(status, 'off', 'Coverage can’t be shown on this kind of page.');
         return;

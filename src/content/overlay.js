@@ -475,7 +475,8 @@
      * Nested interactive elements are counted once, by the outermost one.
      */
     function findUntested() {
-        const candidates = [...document.querySelectorAll(INTERACTIVE)].filter((el) => !host.contains(el) && isShown(el));
+        const candidates = [...document.querySelectorAll(INTERACTIVE)]
+            .filter((el) => !host.contains(el) && !el.closest('[data-ui-coverage-ignore]') && isShown(el));
         const candidateSet = new Set(candidates);
         const outermost = candidates.filter((el) => {
             for (let parent = el.parentElement; parent; parent = parent.parentElement) {

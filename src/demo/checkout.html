@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>TestAcademy — checkout (demo with untested elements)</title>
+    <title>TestAcademy — UI Tests Coverage demo: checkout</title>
     <style>
         * { box-sizing: border-box; }
         body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: #1f2937; background: #f9fafb; }
@@ -39,9 +39,20 @@
         summary { cursor: pointer; color: #4f46e5; }
         footer { padding: 24px 0; color: #6b7280; font-size: 14px; }
         footer .wrap { display: flex; gap: 20px; }
+        .demo-banner { background: #ecfdf5; border-bottom: 1px solid #a7f3d0; color: #065f46; font-size: 14px; }
+        .demo-banner .wrap { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-top: 8px; padding-bottom: 8px; }
+        .demo-banner p { margin: 0; flex: 1; }
+        .demo-banner a { color: #047857; font-weight: 600; }
+        .demo-banner button { padding: 6px 12px; border-color: #16a34a; background: #16a34a; font-size: 13px; }
     </style>
 </head>
-<body>
+<body data-demo-untested>
+<div class="demo-banner" data-ui-coverage-ignore>
+    <div class="wrap">
+        <p><strong>UI Tests Coverage demo.</strong> Only a few controls here are covered by tests, so the red <code>0</code> badges mark what no test touched. Click one for a suggested locator. <a href="index.html">Back to the landing page</a>.</p>
+        <button id="demoShow" type="button" hidden>Show coverage</button>
+    </div>
+</div>
 <header>
     <div class="wrap">
         <nav>
@@ -128,5 +139,6 @@
         <a href="#contact">Contact us</a>
     </div>
 </footer>
+<script type="module" src="demo.js"></script>
 </body>
 </html>

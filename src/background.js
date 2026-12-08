@@ -20,3 +20,10 @@ chrome.runtime.onMessage.addListener((message, sender) => {
 chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
     if (changeInfo.status === 'loading') chrome.action.setBadgeText({tabId, text: ''}).catch(() => {});
 });
+
+// First install: show what the extension does on the built-in demo page.
+chrome.runtime.onInstalled.addListener(({reason}) => {
+    if (reason === chrome.runtime.OnInstalledReason.INSTALL) {
+        chrome.tabs.create({url: chrome.runtime.getURL('src/demo/index.html')});
+    }
+});

@@ -19,7 +19,7 @@ The page itself is not modified: links and buttons keep working, and refreshing 
 
 1. Clone the repository:
     ```shell
-    git clone git@github.com:JamalZeynalov/ui-coverage-plugin.git
+    git clone git@github.com:JamalZeynalov/ui-tests-coverage-extension.git
     ```
 2. Open [chrome://extensions/](chrome://extensions/) and enable **Developer mode**
 3. Click **Load unpacked** and select the cloned folder

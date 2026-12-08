@@ -2,7 +2,7 @@
  * Pure helpers for the coverage report. No chrome.* APIs here, so the module can be
  * imported by the popup, the options page and tests alike.
  *
- * Report format (produced by https://github.com/JamalZeynalov/ui-coverage-example):
+ * Report format (produced by https://github.com/JamalZeynalov/pytest-ui-coverage):
  * {
  *   "<normalized page url>": {
  *     "<xpath>": [

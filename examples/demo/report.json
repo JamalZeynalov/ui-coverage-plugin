@@ -6,14 +6,16 @@
                 "is_block": true,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Smoke: header is visible"
+                "test_name": "Smoke: header is visible",
+                "action": "to_be_visible"
             },
             {
                 "allure_id": 107,
                 "is_block": true,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Sign in from the header"
+                "test_name": "Sign in from the header",
+                "action": "to_be_visible"
             }
         ],
         "//button[@data-test='sign-in']": [
@@ -22,28 +24,32 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Sign in from the header"
+                "test_name": "Sign in from the header",
+                "action": "click"
             },
             {
                 "allure_id": 107,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Sign in from the header"
+                "test_name": "Sign in from the header",
+                "action": "to_be_visible"
             },
             {
                 "allure_id": 102,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Start a free trial from the hero"
+                "test_name": "Start a free trial from the hero",
+                "action": "click"
             },
             {
                 "allure_id": 106,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Subscribe to the newsletter"
+                "test_name": "Subscribe to the newsletter",
+                "action": "to_be_visible"
             }
         ],
         "//nav[@id='main-nav']//a[.='Courses']": [
@@ -52,21 +58,24 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Navigate to the courses section"
+                "test_name": "Navigate to the courses section",
+                "action": "click"
             },
             {
                 "allure_id": 104,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Courses grid lists all courses"
+                "test_name": "Courses grid lists all courses",
+                "action": "to_be_visible"
             },
             {
                 "allure_id": 105,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Enroll into the Python course"
+                "test_name": "Enroll into the Python course",
+                "action": "click"
             }
         ],
         "//a[@data-test='pricing-old']": [
@@ -75,7 +84,8 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Pricing link opens pricing (stale locator)"
+                "test_name": "Pricing link opens pricing (stale locator)",
+                "action": "click"
             }
         ],
         "//section[@class='hero']//h1": [
@@ -84,21 +94,24 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Landing page shows the hero section"
+                "test_name": "Landing page shows the hero section",
+                "action": "to_be_visible"
             },
             {
                 "allure_id": 103,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Navigate to the courses section"
+                "test_name": "Navigate to the courses section",
+                "action": "to_be_visible"
             },
             {
                 "allure_id": null,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Smoke: header is visible"
+                "test_name": "Smoke: header is visible",
+                "action": "to_be_visible"
             }
         ],
         "//section[@class='hero']//p": [
@@ -107,7 +120,8 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Landing page shows the hero section"
+                "test_name": "Landing page shows the hero section",
+                "action": "to_be_visible"
             }
         ],
         "//a[@data-test='start-trial']": [
@@ -116,14 +130,16 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Start a free trial from the hero"
+                "test_name": "Start a free trial from the hero",
+                "action": "click"
             },
             {
                 "allure_id": 101,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Landing page shows the hero section"
+                "test_name": "Landing page shows the hero section",
+                "action": "to_be_visible"
             }
         ],
         "//a[.='View courses']": [
@@ -132,7 +148,8 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Navigate to the courses section"
+                "test_name": "Navigate to the courses section",
+                "action": "click"
             }
         ],
         "//div[@class='grid']": [
@@ -141,21 +158,24 @@
                 "is_block": true,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Courses grid lists all courses"
+                "test_name": "Courses grid lists all courses",
+                "action": "to_be_visible"
             },
             {
                 "allure_id": 104,
                 "is_block": true,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Courses grid lists all courses"
+                "test_name": "Courses grid lists all courses",
+                "action": "to_be_visible"
             },
             {
                 "allure_id": 105,
                 "is_block": true,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Enroll into the Python course"
+                "test_name": "Enroll into the Python course",
+                "action": "to_be_visible"
             }
         ],
         "//div[@class='grid']/article[.//h3='Python']//h3": [
@@ -164,14 +184,16 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Courses grid lists all courses"
+                "test_name": "Courses grid lists all courses",
+                "action": "to_be_visible"
             },
             {
                 "allure_id": 105,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Enroll into the Python course"
+                "test_name": "Enroll into the Python course",
+                "action": "to_be_visible"
             }
         ],
         "//div[@class='grid']/article[.//h3='Playwright']//h3": [
@@ -180,7 +202,8 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Courses grid lists all courses"
+                "test_name": "Courses grid lists all courses",
+                "action": "to_be_visible"
             }
         ],
         "//div[@class='grid']/article[.//h3='API testing']//h3": [
@@ -189,7 +212,8 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Courses grid lists all courses"
+                "test_name": "Courses grid lists all courses",
+                "action": "to_be_visible"
             }
         ],
         "//div[@class='grid']/article[.//h3='CI/CD']//h3": [
@@ -198,7 +222,8 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Courses grid lists all courses"
+                "test_name": "Courses grid lists all courses",
+                "action": "to_be_visible"
             }
         ],
         ".//button[.='Enroll']": [
@@ -207,7 +232,8 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": "//div[@class='grid']/article[.//h3='Python']//button[.='Enroll']",
-                "test_name": "Enroll into the Python course"
+                "test_name": "Enroll into the Python course",
+                "action": "click"
             }
         ],
         "//input[@name='email']": [
@@ -216,21 +242,24 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Subscribe to the newsletter"
+                "test_name": "Subscribe to the newsletter",
+                "action": "fill"
             },
             {
                 "allure_id": 106,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Subscribe to the newsletter"
+                "test_name": "Subscribe to the newsletter",
+                "action": "fill"
             },
             {
                 "allure_id": 102,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Start a free trial from the hero"
+                "test_name": "Start a free trial from the hero",
+                "action": "fill"
             }
         ],
         "//button[.='Subscribe']": [
@@ -239,7 +268,8 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/",
                 "outer_xpath": null,
-                "test_name": "Subscribe to the newsletter"
+                "test_name": "Subscribe to the newsletter",
+                "action": "click"
             }
         ]
     },
@@ -250,14 +280,16 @@
                 "is_block": true,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Change quantity in the cart"
+                "test_name": "Change quantity in the cart",
+                "action": "to_be_visible"
             },
             {
                 "allure_id": 204,
                 "is_block": true,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Remove a course from the cart"
+                "test_name": "Remove a course from the cart",
+                "action": "to_be_visible"
             }
         ],
         "//input[@aria-label='Python quantity']": [
@@ -266,21 +298,24 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Change quantity in the cart"
+                "test_name": "Change quantity in the cart",
+                "action": "fill"
             },
             {
                 "allure_id": 202,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Change quantity in the cart"
+                "test_name": "Change quantity in the cart",
+                "action": "fill"
             },
             {
                 "allure_id": 201,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Pay for the cart with a card"
+                "test_name": "Pay for the cart with a card",
+                "action": "fill"
             }
         ],
         "//button[@data-test='remove-python']": [
@@ -289,7 +324,8 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Remove a course from the cart"
+                "test_name": "Remove a course from the cart",
+                "action": "click"
             }
         ],
         "//input[@id='email']": [
@@ -298,14 +334,16 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Checkout requires email"
+                "test_name": "Checkout requires email",
+                "action": "fill"
             },
             {
                 "allure_id": 201,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Pay for the cart with a card"
+                "test_name": "Pay for the cart with a card",
+                "action": "fill"
             }
         ],
         "//select[@id='country']": [
@@ -314,7 +352,8 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Pay for the cart with a card"
+                "test_name": "Pay for the cart with a card",
+                "action": "select_option"
             }
         ],
         "//input[@name='method' and @value='card']": [
@@ -323,7 +362,8 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Pay for the cart with a card"
+                "test_name": "Pay for the cart with a card",
+                "action": "fill"
             }
         ],
         "//span[@data-test='total']": [
@@ -332,21 +372,24 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Pay for the cart with a card"
+                "test_name": "Pay for the cart with a card",
+                "action": "to_have_text"
             },
             {
                 "allure_id": 202,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Change quantity in the cart"
+                "test_name": "Change quantity in the cart",
+                "action": "to_have_text"
             },
             {
                 "allure_id": 204,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Remove a course from the cart"
+                "test_name": "Remove a course from the cart",
+                "action": "to_have_text"
             }
         ],
         "//button[@data-test='pay']": [
@@ -355,14 +398,16 @@
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Pay for the cart with a card"
+                "test_name": "Pay for the cart with a card",
+                "action": "click"
             },
             {
                 "allure_id": 203,
                 "is_block": false,
                 "original_page_url": "http://localhost:8000/examples/demo/checkout.html",
                 "outer_xpath": null,
-                "test_name": "Checkout requires email"
+                "test_name": "Checkout requires email",
+                "action": "to_be_visible"
             }
         ]
     }

@@ -186,6 +186,11 @@
         a.test-id:hover { text-decoration: underline; }
         span.test-id { color: var(--muted); font-weight: 500; }
         .test-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+        .action {
+            padding: 1px 6px; border-radius: 4px; background: var(--subtle); border: 1px solid var(--border);
+            font: 11px/1.4 var(--mono); color: var(--muted);
+        }
         .chip {
             appearance: none; flex: none; padding: 2px 8px;
             border: 1px solid var(--border); border-radius: 999px;
@@ -417,7 +422,12 @@
                 }
                 target.locators.push(locator);
                 if (!locator.isBlock) target.isBlock = false;
-                for (const test of locator.tests) target.tests.set(test.key, test);
+                for (const test of locator.tests) {
+                    const known = target.tests.get(test.key);
+                    target.tests.set(test.key, known
+                        ? {...known, actions: [...new Set([...(known.actions || []), ...(test.actions || [])])]}
+                        : test);
+                }
             }
         }
 
@@ -648,6 +658,7 @@
         } else tooltip.replaceChildren(...[
             h('strong', {text: `${plural(count, 'test')} · ${target.isBlock ? 'block' : 'element'}`}),
             h('code', {text: target.locators[0].xpath}),
+            actionsOf(target).length > 0 && h('span', {text: actionsOf(target).join(' · ')}),
             extra > 0 && h('span', {class: 'hint', text: `+ ${plural(extra, 'more locator')}`}),
             h('span', {class: 'hint', text: 'Click for details'}),
         ].filter(Boolean));
@@ -659,6 +670,11 @@
         let top = badgeRect.bottom + 6;
         if (top + tipRect.height > innerHeight - 8) top = badgeRect.top - tipRect.height - 6;
         tooltip.style.transform = `translate(${left}px, ${Math.max(8, top)}px)`;
+    }
+
+    /** Every way the tests used the element: click, fill, to_have_text... */
+    function actionsOf(target) {
+        return [...new Set([...target.tests.values()].flatMap((test) => test.actions || []))];
     }
 
     function hideTooltip() {
@@ -732,7 +748,10 @@
         const id = test.url
             ? h('a', {class: 'test-id', href: test.url, target: '_blank', rel: 'noopener noreferrer', text: `#${test.id}`})
             : h('span', {class: 'test-id', text: test.id ? `#${test.id}` : 'No ID'});
-        return h('li', {class: 'test'}, id, h('span', {class: 'test-name', text: test.name}), extra);
+        const actions = test.actions?.length
+            ? h('span', {class: 'actions'}, test.actions.map((action) => h('code', {class: 'action', text: action})))
+            : null;
+        return h('li', {class: 'test'}, id, h('span', {class: 'test-name'}, test.name, actions), extra);
     }
 
     function openElementPanel(target) {

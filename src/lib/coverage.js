@@ -91,8 +91,11 @@ export function buildPageModel(pageData) {
         const locatorTests = new Map();
         for (const entry of entries) {
             const test = toTest(entry);
-            if (!locatorTests.has(test.key)) locatorTests.set(test.key, test);
+            if (!locatorTests.has(test.key)) locatorTests.set(test.key, {...test, actions: []});
             if (!tests.has(test.key)) tests.set(test.key, test);
+            // "action" is written by pytest-ui-coverage (click, fill, to_have_text...); older reports have none.
+            const actions = locatorTests.get(test.key).actions;
+            if (entry.action && !actions.includes(entry.action)) actions.push(entry.action);
             originalUrl ??= entry.original_page_url || null;
         }
 
